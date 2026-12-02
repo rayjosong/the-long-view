@@ -2,6 +2,8 @@
 
 The Long View is an interactive atlas of world history designed for seeing how civilizations, ideas, and turning points unfolded alongside one another across time. It brings together parallel regional timelines, interactive chapter diagrams, a historical movement atlas, thematic threads, and 394 historical person profiles across five modules.
 
+Live site: https://the-long-view.pages.dev
+
 ## Features
 
 - **Five modules, 106 chapters**: World History (40 chapters), Korea (14 chapters), China (18 chapters), Church History (16 chapters), and North America (18 chapters).
