@@ -1,0 +1,6 @@
+{
+  "name": "The Long View",
+  "description": "An interactive atlas of world history with parallel timelines, chapter diagrams, a historical movement atlas, connected threads, and 394 person profiles across five modules.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,298 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Core archival surfaces */
+  --color-bg: #FAF6EE;
+  --color-surface: #F4EFE6;
+  --color-surface-elevated: #EBE3D5;
+  --color-surface-subtle: #EFE9DD;
+  --color-surface-sand: #E7D8C3;
+  --color-ink-soft: #EAE3D6;
+
+  /* Typography & ink */
+  --color-text: #1C1917;
+  --color-text-muted: #57534E;
+  --color-text-subtle: #78716C;
+
+  /* Borders & rules */
+  --color-border: #D8CFC0;
+  --color-border-subtle: #E3DACB;
+  --color-border-soft: #E6DEC8;
+  --color-border-strong: #C5B9A5;
+  --color-border-track: #C9BFA9;
+  --color-border-ink: #1C1917;
+  --color-border-kbd-bottom: #8C8275;
+
+  /* Primary warm terracotta & semantic archival accents */
+  --color-accent: #9E442A;
+  --color-accent-hover: #7C2D12;
+  --color-accent-text: #FAF6EE;
+  --color-accent-soft: #F4E4DC;
+
+  --color-ochre: #9A6B1A;
+  --color-ochre-soft: #F5EBD4;
+  --color-ochre-highlight: #EAB308;
+
+  --color-slate: #2F5573;
+  --color-slate-soft: #E2EBF1;
+
+  --color-forest: #2E6147;
+  --color-forest-soft: #E1ECE5;
+
+  --color-plum: #5C5470;
+  --color-plum-soft: #EDEAF3;
+
+  --color-burgundy: #7C3A45;
+  --color-burgundy-soft: #F3E5E7;
+
+  /* High-contrast CTA & active toggle controls */
+  --color-inverted-bg: #1C1917;
+  --color-inverted-text: #FAF6EE;
+
+  /* Selected list rows (sidebar chapters, module progress card, East Asia stop) */
+  --color-selected-bg: #1C1917;
+  --color-selected-text: #FAF6EE;
+  --color-selected-muted: #D8CFC0;
+  --color-selected-border: #1C1917;
+
+  /* Overlays & subtle patterns */
+  --color-backdrop: rgba(28, 25, 23, 0.45);
+  --color-dot-pattern: rgba(28, 25, 23, 0.03);
+
+  /* Swimlane subtle washes */
+  --color-lane-slate-tint: rgba(47, 85, 115, 0.045);
+  --color-lane-terracotta-tint: rgba(158, 68, 42, 0.045);
+  --color-lane-ochre-tint: rgba(154, 107, 26, 0.045);
+  --color-lane-forest-tint: rgba(46, 97, 71, 0.045);
+  --color-lane-plum-tint: rgba(92, 84, 112, 0.045);
+
+  /* Historical Atlas cartographic surfaces */
+  --color-atlas-ocean: #F0ECE1;
+  --color-atlas-land: #E5DEC9;
+  --color-atlas-coast: #857B6E;
+  --color-atlas-graticule: #D8CFC0;
+
+  /* Chapter 1 Deep Time well shaft progressive darkness */
+  --color-well-1: #F5EBD4;
+  --color-well-2: #E7D8C3;
+  --color-well-3: #C9C0B1;
+  --color-well-4: #292524;
+  --color-well-text: #E7DFD1;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Deep warm charcoal brown surfaces (never pure black or blue-grey) */
+  --color-bg: #1A1613;
+  --color-surface: #231E1A;
+  --color-surface-elevated: #2D2621;
+  --color-surface-subtle: #26201B;
+  --color-surface-sand: #352B22;
+  --color-ink-soft: #312923;
+
+  /* Warm cream text (never pure white) with WCAG AA+ muted hierarchy */
+  --color-text: #F2EAE0;
+  --color-text-muted: #C8BEB2;
+  --color-text-subtle: #ABA093;
+
+  /* Warm umber borders & dividers */
+  --color-border: #3F362E;
+  --color-border-subtle: #332B24;
+  --color-border-soft: #372F28;
+  --color-border-strong: #5B4F45;
+  --color-border-track: #52463D;
+  --color-border-ink: #827466;
+  --color-border-kbd-bottom: #120F0D;
+
+  /* Warm terracotta & archival accents tuned for dark-surface readability */
+  --color-accent: #DC7C59;
+  --color-accent-hover: #E79273;
+  --color-accent-text: #1A1613;
+  --color-accent-soft: #3B261E;
+
+  --color-ochre: #E0AE54;
+  --color-ochre-soft: #382C1B;
+  --color-ochre-highlight: #F0C04A;
+
+  --color-slate: #7AAAD0;
+  --color-slate-soft: #1E2C36;
+
+  --color-forest: #6CB48E;
+  --color-forest-soft: #1C2F25;
+
+  --color-plum: #B0A4CE;
+  --color-plum-soft: #2B2636;
+
+  --color-burgundy: #D68391;
+  --color-burgundy-soft: #362025;
+
+  /* High-contrast warm cream CTA & active toggle controls */
+  --color-inverted-bg: #EBE1D2;
+  --color-inverted-text: #1A1613;
+
+  /* Selected list rows (rich lifted espresso with warm cream & gold) */
+  --color-selected-bg: #352B23;
+  --color-selected-text: #F5EDE2;
+  --color-selected-muted: #C8BEB2;
+  --color-selected-border: #DC7C59;
+
+  /* Overlays & subtle patterns */
+  --color-backdrop: rgba(10, 8, 6, 0.72);
+  --color-dot-pattern: rgba(242, 234, 224, 0.035);
+
+  /* Swimlane subtle washes */
+  --color-lane-slate-tint: rgba(122, 170, 208, 0.065);
+  --color-lane-terracotta-tint: rgba(220, 124, 89, 0.065);
+  --color-lane-ochre-tint: rgba(224, 174, 84, 0.065);
+  --color-lane-forest-tint: rgba(108, 180, 142, 0.065);
+  --color-lane-plum-tint: rgba(176, 164, 206, 0.065);
+
+  /* Nocturnal archival Atlas cartography */
+  --color-atlas-ocean: #1E1A16;
+  --color-atlas-land: #2F2822;
+  --color-atlas-coast: #74675A;
+  --color-atlas-graticule: #3A312A;
+
+  /* Chapter 1 Deep Time well shaft progressive darkness */
+  --color-well-1: #4A3B28;
+  --color-well-2: #382D22;
+  --color-well-3: #27201A;
+  --color-well-4: #120F0C;
+  --color-well-text: #D6CBBF;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    background-image:
+      radial-gradient(var(--color-dot-pattern) 1px, transparent 0);
+    background-size: 24px 24px;
+    color: var(--color-text);
+    overflow-x: hidden;
+  }
+
+  [data-theme="dark"] body {
+    letter-spacing: 0.005em;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+}
+
+.tabular-dates {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle archival scrollbars for horizontal timeline */
+.archival-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.archival-scroll::-webkit-scrollbar-track {
+  background: var(--color-surface-subtle);
+}
+
+.archival-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 2px;
+}
+
+.archival-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* Woodcut SVG interactive hover affordance */
+.svg-node {
+  cursor: pointer;
+  transition: transform 160ms ease, opacity 160ms ease, filter 160ms ease;
+}
+
+.svg-node:focus-visible {
+  outline: none;
+}
+
+/* Archival range input styling for Atlas time scrubber */
+input[type="range"].archival-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].archival-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--color-border-track);
+}
+
+input[type="range"].archival-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--color-accent);
+  border: 2px solid var(--color-bg);
+  box-shadow: 0 0 0 1px var(--color-border-ink);
+  margin-top: -7.5px;
+  border-radius: 2px;
+}
+
+input[type="range"].archival-slider::-moz-range-track {
+  height: 3px;
+  background: var(--color-border-track);
+}
+
+input[type="range"].archival-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: var(--color-accent);
+  border: 2px solid var(--color-bg);
+  box-shadow: 0 0 0 1px var(--color-border-ink);
+  border-radius: 2px;
+}
+
+/* Archival editorial keycap styling for keyboard hints and guide */
+.kbd-cap {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  line-height: 1;
+  padding: 3px 6px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  border-bottom-width: 2px;
+  border-bottom-color: var(--color-border-kbd-bottom);
+  border-radius: 2px;
+  white-space: nowrap;
+}
